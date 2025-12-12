@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 30px;
+  padding: 50px 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 450px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  text-align: center;
+  color: #667eea;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 40px;
+  font-size: 0.95em;
+}
+
+.input-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #444;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 15px;
+  font-size: 1.1em;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+}
+
+input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+}
+
+button {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.2em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.5);
+}
+
+button:active {
+  transform: translateY(-1px);
+}
+
+.result {
+  margin-top: 35px;
+  padding: 25px;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border-radius: 20px;
+  text-align: center;
+  display: none;
+  animation: slideUp 0.5s ease-out;
+  box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result.shows {
+  display: block;
+}
+
+.bmi-value {
+  font-size: 3em;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.bmi-category {
+  font-size: 1.3em;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.bmi-message {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.icon {
+  font-size: 3em;
+  margin-bottom: 15px;
+}
+
+#toast-container {
+  position: fixed; /* Keep the toast in view regardless of scrolling */
+  top: 20px;
+  right: 2px;
+  display: flex;
+  flex-direction: column; /* Stack multiple toasts vertically */
+  gap: 10px;
+  z-index: 1000;
+}
+
+.toast {
+  background-color: #4caf50; /* Success color */
+  color: white;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  opacity: 0; /* Hidden by default */
+  transform: translateY(100px); /* Start off-screen */
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  min-width: 250px;
+}
+
+.toast.show {
+  opacity: 1; /* Fade in */
+  transform: translateY(0); /* Slide in */
+}
